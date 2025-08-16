@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jireth Viajes – Agencia de Viajes</title>
+  <meta name="description" content="Jireth Viajes: destinos nacionales e internacionales a precios accesibles. Asesoría personalizada por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#0e88c7;
+      --accent-2:#0b5fa6;
+      --dark:#0f172a;
+      --muted:#6b7280;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --whatsapp:#25D366;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,'Noto Sans',sans-serif;background:var(--bg);color:#111}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:#0b1220;color:#fff;border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:saturate(140%) blur(6px)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#0a0a0a}
+    .brand .t1{font-weight:700;letter-spacing:.3px}
+    .brand .t2{font-size:12px;color:#cbd5e1;margin-top:-2px}
+    .menu{display:flex;gap:20px}
+    .menu a{padding:10px 12px;border-radius:10px;color:#e2e8f0}
+    .menu a:hover{background:rgba(255,255,255,.07)}
+    .cta{display:flex;gap:10px}
+    .btn{padding:10px 14px;border-radius:10px;font-weight:600;border:1px solid transparent;display:inline-flex;align-items:center;gap:8px}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
+    .btn.ghost{border-color:rgba(255,255,255,.2);color:#e2e8f0}
+    .btn .dot{width:8px;height:8px;border-radius:50%;background:#22c55e}
+
+    /* Hero */
+    .hero{padding:70px 0 40px;background:
+      radial-gradient(1000px 400px at 10% -10%, rgba(14,136,199,.25), transparent 60%),
+      radial-gradient(800px 300px at 100% 0%, rgba(11,95,166,.22), transparent 60%)
+      ,linear-gradient(180deg,#0b1220 0%, #0b1220 55%, var(--bg) 55.1%)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+    .h-title{font-size:44px;line-height:1.1;margin:0;color:#fff;font-weight:800}
+    .h-sub{color:#cbd5e1;margin:14px 0 22px;max-width:680px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap}
+    .badge{background:#0f172a;color:#93c5fd;border:1px solid #1e293b;padding:8px 12px;border-radius:999px;font-size:13px}
+    .hero-card{background:#0f172a;border:1px solid #1e293b;border-radius:16px;overflow:hidden}
+    .hero-card img{height:360px;width:100%;object-fit:cover}
+    .hero-card .cap{padding:12px 14px;color:#cbd5e1;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+
+    /* Sections */
+    section{padding:40px 0}
+    .sec-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}
+    .sec-head h2{margin:0;font-size:28px}
+    .sec-head p{margin:8px 0 0;color:var(--muted)}
+
+    /* Cards grid */
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+    .card{grid-column:span 4;background:var(--card);border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+    .card img{height:200px;object-fit:cover}
+    .card .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px}
+    .price{display:flex;align-items:center;gap:10px}
+    .price .p{font-weight:800;font-size:20px;color:#111}
+    .price .t{font-size:12px;color:var(--muted)}
+    .chip{display:inline-flex;align-items:center;gap:6px;background:#eef6ff;color:#0b5fa6;border:1px solid #dbeafe;border-radius:999px;font-size:12px;padding:6px 10px}
+    .btn-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .btn.wsp{background:var(--whatsapp);color:#fff}
+    .btn.secondary{background:#111;color:#fff}
+    .desc{color:#4b5563;font-size:14px;min-height:42px}
+
+    /* Advisors */
+    .advisors{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .advisor{background:var(--card);border:1px solid #e5e7eb;border-radius:16px;padding:16px;display:flex;gap:16px;align-items:center}
+    .avatar{width:56px;height:56px;border-radius:50%;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .advisor h4{margin:0}
+    .advisor p{margin:6px 0 10px;color:var(--muted)}
+
+    /* Footer */
+    footer{border-top:1px solid #e5e7eb;background:#fff;padding:24px 0;color:#334155}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .foot small{color:#64748b}
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .card{grid-column:span 6}
+      .hero-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 640px){
+      .card{grid-column:span 12}
+      .advisors{grid-template-columns:1fr}
+      .menu{display:none}
+      .cta{display:none}
+      .h-title{font-size:34px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="images/logo.png" alt="Logo Jireth Viajes">
+        <div>
+          <div class="t1">Jireth Viajes</div>
+          <div class="t2">Agencia de Viajes</div>
+        </div>
+      </div>
+      <nav class="menu">
+        <a href="#inicio">Inicio</a>
+        <a href="#destinos">Destinos</a>
+        <a href="#asesoras">Asesoras</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="cta">
+        <a class="btn ghost" href="#destinos">Ver destinos</a>
+        <a class="btn primary" href="https://wa.me/573243632631?text=Hola%20Jireth%20Viajes%2C%20quiero%20cotizar%20un%20viaje." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="h-title">Viaja más, paga menos.<br/>Opciones y precios accesibles para todos.</h1>
+        <p class="h-sub">En Jireth Viajes encuentras paquetes nacionales e internacionales con asesoría personalizada. Te ayudamos a elegir el destino ideal con el mejor precio y facilidades de pago.</p>
+        <div class="badges">
+          <span class="badge">✈️ Paquetes todo incluido</span>
+          <span class="badge">🏨 Hoteles verificados</span>
+          <span class="badge">💬 Asesoría por WhatsApp</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1511735111819-9a3f7709049c?q=80&w=1600&auto=format&fit=crop" alt="Avión despegando">
+        <div class="cap"><span>Explora el mundo con Jireth</span><span>•</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinos -->
+  <section id="destinos">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>Destinos destacados</h2>
+          <p>Imágenes de ejemplo y precios referenciales por persona. ¡Escríbenos para una cotización exacta!</p>
+        </div>
+        <a class="btn secondary" href="#asesoras">Hablar con un asesor</a>
+      </div>
+
+      <div class="grid">
+        <!-- Cartagena de Indias (arreglada) -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1604446068236-79fd0e1a3e9a?q=80&w=1600&auto=format&fit=crop" alt="Cartagena de Indias">
+          <div class="body">
+            <div class="price"><span class="p">$799</span><span class="t">COP x noche (ref.)</span></div>
+            <h3>Cartagena de Indias, Colombia</h3>
+            <p class="desc">Murallas, ciudad amurallada y playas caribeñas. Paquetes flexibles.</p>
+            <div class="btn-row">
+              <a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/573243632631?text=Hola%20Mar%C3%ADa%20Camila%2C%20quiero%20reservar%20Cartagena%20de%20Indias%20con%20Jireth%20Viajes.">Reservar (Nacional)</a>
+              <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/34624932359?text=Hola%20Lisbeth%2C%20quiero%20reservar%20Cartagena%20de%20Indias%20con%20Jireth%20Viajes.">Reservar (Internacional)</a>
+            </div>
+            <span class="chip">🏖 Caribe</span>
+          </div>
+        </article>
+
+        <!-- San Andrés -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=1600&auto=format&fit=crop" alt="San Andrés Islas">
+          <div class="body">
+            <div class="price"><span class="p">$729</span><span class="t">COP x noche (ref.)</span></div>
+            <h3>San Andrés, Colombia</h3>
+            <p class="desc">Mar de siete colores, snorkel y todo incluido.</p>
+            <div class="btn-row">
+              <a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/573243632631?text=Hola%20Mar%C3%ADa%20Camila%2C%20quiero%20reservar%20San%20Andr%C3%A9s%20con%20Jireth%20Viajes.">Reservar (Nacional)</a>
+              <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/34624932359?text=Hola%20Lisbeth%2C%20quiero%20reservar%20San%20Andr%C3%A9s%20con%20Jireth%20Viajes.">Reservar (Internacional)</a>
+            </div>
+            <span class="chip">🏝 Isla</span>
+          </div>
+        </article>
+
+        <!-- Santa Marta -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1539651044670-315229da9d48?q=80&w=1600&auto=format&fit=crop" alt="Santa Marta">
+          <div class="body">
+            <div class="price"><span class="p">$679</span><span class="t">COP x noche (ref.)</span></div>
+            <h3>Santa Marta, Colombia</h3>
+            <p class="desc">Parque Tayrona, playas vírgenes y eco-hoteles.</p>
+            <div class="btn-row">
+              <a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/573243632631?text=Hola%20Mar%C3%ADa%20Camila%2C%20quiero%20reservar%20Santa%20Marta%20con%20Jireth%20Viajes.">Reservar (Nacional)</a>
+              <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/34624932359?text=Hola%20Lisbeth%2C%20quiero%20reservar%20Santa%20Marta%20con%20Jireth%20Viajes.">Reservar (Internacional)</a>
+            </div>
+            <span class="chip">🌿 Naturaleza</span>
+          </div>
+        </article>
+
+        <!-- Cancún -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1604311795833-77b9b49378e5?q=80&w=1600&auto=format&fit=crop" alt="Cancún">
+          <div class="body">
+            <div class="price"><span class="p">$899</span><span class="t">USD paquete (ref.)</span></div>
+            <h3>Cancún, México</h3>
+            <p class="desc">Todo incluido, parques Xcaret y ruinas mayas.</p>
+            <div class="btn-row">
+              <a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/573243632631?text=Hola%20Mar%C3%ADa%20Camila%2C%20quiero%20reservar%20Canc%C3%BAn%20con%20Jireth%20Viajes.">Reservar (Nacional)</a>
+              <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/34624932359?text=Hola%20Lisbeth%2C%20quiero%20reservar%20Canc%C3%BAn%20con%20Jireth%20Viajes.">Reservar (Internacional)</a>
+            </div>
+            <span class="chip">☀️ Sol & Playa</span>
+          </div>
+        </article>
+
+        <!-- Punta Cana -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?q=80&w=1600&auto=format&fit=crop" alt="Punta Cana">
+          <div class="body">
+            <div class="price"><span class="p">$949</span><span class="t">USD paquete (ref.)</span></div>
+            <h3>Punta Cana, R. Dominicana</h3>
+            <p class="desc">Resorts frente al mar y actividades acuáticas.</p>
+            <div class="btn-row">
+              <a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/573243632631?text=Hola%20Mar%C3%ADa%20Camila%2C%20quiero%20reservar%20Punta%20Cana%20con%20Jireth%20Viajes.">Reservar (Nacional)</a>
+              <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/34624932359?text=Hola%20Lisbeth%2C%20quiero%20reservar%20Punta%20Cana%20con%20Jireth%20Viajes.">Reservar (Internacional)</a>
+            </div>
+            <span class="chip">🏝 Resort</span>
+          </div>
+        </article>
+
+        <!-- Madrid -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1600&auto=format&fit=crop" alt="Madrid">
+          <div class="body">
+            <div class="price"><span class="p">$1,199</span><span class="t">USD paquete (ref.)</span></div>
+            <h3>Madrid, España</h3>
+            <p class="desc">Arte, gastronomía y vida nocturna europea.</p>
+            <div class="btn-row">
+              <a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/573243632631?text=Hola%20Mar%C3%ADa%20Camila%2C%20quiero%20reservar%20Madrid%20con%20Jireth%20Viajes.">Reservar (Nacional)</a>
+              <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/34624932359?text=Hola%20Lisbeth%2C%20quiero%20reservar%20Madrid%20con%20Jireth%20Viajes.">Reservar (Internacional)</a>
+            </div>
+            <span class="chip">🏛 Europa</span>
+          </div>
+        </article>
+
+        <!-- París -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1600&auto=format&fit=crop" alt="París">
+          <div class="body">
+            <div class="price"><span class="p">$1,299</span><span class="t">USD paquete (ref.)</span></div>
+            <h3>París, Francia</h3>
+            <p class="desc">Torre Eiffel, museos y paseos por el Sena.</p>
+            <div class="btn-row">
+              <a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/573243632631?text=Hola%20Mar%C3%ADa%20Camila%2C%20quiero%20reservar%20Par%C3%ADs%20con%20Jireth%20Viajes.">Reservar (Nacional)</a>
+              <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/34624932359?text=Hola%20Lisbeth%2C%20quiero%20reservar%20Par%C3%ADs%20con%20Jireth%20Viajes.">Reservar (Internacional)</a>
+            </div>
+            <span class="chip">🗼 Romance</span>
+          </div>
+        </article>
+
+        <!-- Buenos Aires -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1570458436416-b8fcccfe8834?q=80&w=1600&auto=format&fit=crop" alt="Buenos Aires">
+          <div class="body">
+            <div class="price"><span class="p">$899</span><span class="t">USD paquete (ref.)</span></div>
+            <h3>Buenos Aires, Argentina</h3>
+            <p class="desc">Tango, asado y arquitectura clásica.</p>
+            <div class="btn-row">
+              <a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/573243632631?text=Hola%20Mar%C3%ADa%20Camila%2C%20quiero%20reservar%20Buenos%20Aires%20con%20Jireth%20Viajes.">Reservar (Nacional)</a>
+              <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/34624932359?text=Hola%20Lisbeth%2C%20quiero%20reservar%20Buenos%20Aires%20con%20Jireth%20Viajes.">Reservar (Internacional)</a>
+            </div>
+            <span class="chip">🎭 Cultura</span>
+          </div>
+        </article>
+
+        <!-- Miami -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1468569044380-6ba128b4e9ae?q=80&w=1600&auto=format&fit=crop" alt="Miami">
+          <div class="body">
+            <div class="price"><span class="p">$999</span><span class="t">USD paquete (ref.)</span></div>
+            <h3>Miami, EE. UU.</h3>
+            <p class="desc">Playas, compras y vida nocturna.</p>
+            <div class="btn-row">
+              <a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/573243632631?text=Hola%20Mar%C3%ADa%20Camila%2C%20quiero%20reservar%20Miami%20con%20Jireth%20Viajes.">Reservar (Nacional)</a>
+              <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/34624932359?text=Hola%20Lisbeth%2C%20quiero%20reservar%20Miami%20con%20Jireth%20Viajes.">Reservar (Internacional)</a>
+            </div>
+            <span class="chip">🛍 Compras</span>
+          </div>
+        </article>
+
+        <!-- Río de Janeiro -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?q=80&w=1600&auto=format&fit=crop" alt="Río de Janeiro">
+          <div class="body">
+            <div class="price"><span class="p">$949</span><span class="t">USD paquete (ref.)</span></div>
+            <h3>Río de Janeiro, Brasil</h3>
+            <p class="desc">Cristo Redentor, Pan de Azúcar y samba.</p>
+            <div class="btn-row">
+              <a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/573243632631?text=Hola%20Mar%C3%ADa%20Camila%2C%20quiero%20reservar%20R%C3%ADo%20de%20Janeiro%20con%20Jireth%20Viajes.">Reservar (Nacional)</a>
+              <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/34624932359?text=Hola%20Lisbeth%2C%20quiero%20reservar%20R%C3%ADo%20de%20Janeiro%20con%20Jireth%20Viajes.">Reservar (Internacional)</a>
+            </div>
+            <span class="chip">🎉 Carnaval</span>
+          </div>
+        </article>
+
+        <!-- Machu Picchu -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1548799403-1faffb3b1f16?q=80&w=1600&auto=format&fit=crop" alt="Machu Picchu">
+          <div class="body">
+            <div class="price"><span class="p">$1,049</span><span class="t">USD paquete (ref.)</span></div>
+            <h3>Machu Picchu, Perú</h3>
+            <p class="desc">Aventura andina y cultura inca.</p>
+            <div class="btn-row">
+              <a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/573243632631?text=Hola%20Mar%C3%ADa%20Camila%2C%20quiero%20reservar%20Machu%20Picchu%20con%20Jireth%20Viajes.">Reservar (Nacional)</a>
+              <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/34624932359?text=Hola%20Lisbeth%2C%20quiero%20reservar%20Machu%20Picchu%20con%20Jireth%20Viajes.">Reservar (Internacional)</a>
+            </div>
+            <span class="chip">⛰ Aventura</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Asesoras -->
+  <section id="asesoras">
+    <div class="container">
+      <div class="sec-head"><h2>Habla con nuestras asesoras</h2></div>
+      <div class="advisors">
+        <div class="advisor">
+          <div class="avatar">MC</div>
+          <div>
+            <h4>María Camila Yanes Díaz</h4>
+            <p>Asesora Nacional • WhatsApp: +57 324 3632631</p>
+            <a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/573243632631?text=Hola%20Mar%C3%ADa%20Camila%2C%20necesito%20ayuda%20para%20cotizar%20un%20viaje%20nacional%20con%20Jireth%20Viajes.">Escribir por WhatsApp</a>
+          </div>
+        </div>
+        <div class="advisor">
+          <div class="avatar">LD</div>
+          <div>
+            <h4>Lisbeth Díaz Castillo</h4>
+            <p>Asesora Internacional • WhatsApp: +34 624 932 359</p>
+            <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/34624932359?text=Hola%20Lisbeth%2C%20necesito%20ayuda%20para%20cotizar%20un%20viaje%20internacional%20con%20Jireth%20Viajes.">Escribir por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>¿Listo para viajar?</h2>
+          <p>Cuéntanos fechas, destino y presupuesto. ¡Te enviamos opciones en minutos!</p>
+        </div>
+      </div>
+      <div class="advisor">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/573243632631?text=Hola%20Mar%C3%ADa%20Camila%2C%20me%20gustar%C3%ADa%20cotizar%20un%20viaje%20con%20Jireth%20Viajes.">Contactar a María Camila (Nacional)</a>
+          <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/34624932359?text=Hola%20Lisbeth%2C%20me%20gustar%C3%ADa%20cotizar%20un%20viaje%20con%20Jireth%20Viajes.">Contactar a Lisbeth (Internacional)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container foot">
+      <div style="display:flex;gap:10px;align-items:center">
+        <img src="images/logo.png" alt="Jireth Viajes" style="width:28px;height:28px;border-radius:6px">
+        <strong>Jireth Viajes</strong>
+      </div>
+      <small>© <span id="y"></span> Jireth Viajes. Precios referenciales sujetos a disponibilidad.</small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
